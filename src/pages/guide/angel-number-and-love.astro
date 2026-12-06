@@ -1,5 +1,8 @@
 ---
 import CoupangBanner from "../../components/CoupangBanner.astro";
+import CoupangNotice from "../../components/CoupangNotice.astro";
+import CoupangMidPlacer from "../../components/CoupangMidPlacer.astro";
+import CoupangAnchor from "../../components/CoupangAnchor.astro";
 import Layout from "../../layouts/Layout.astro";
 import SearchBar from "../../components/SearchBar.astro";
 
@@ -10,7 +13,9 @@ const description = "짝사랑, 연애, 결혼, 이별, 재회 상황에서 엔�
 <Layout title={title} description={description}>
   <article class="max-w-3xl mx-auto px-4 py-12">
     <h1 class="text-3xl font-bold text-angel-text mb-4 text-center">💕 엔젤넘버와 사랑의 관계</h1>
-    <p class="text-angel-muted text-center mb-10">천사가 당신의 사랑에 대해 보내는 숫자 메시지</p>
+    <p class="text-angel-muted text-center mb-3">천사가 당신의 사랑에 대해 보내는 숫자 메시지</p>
+    <!-- 쿠팡 파트너스 고지: 이 페이지의 모든 쿠팡 배너(본문 중간·끝·하단 앵커)를 대신해 한 번만 -->
+    <CoupangNotice class="mb-10" />
 
     <div class="space-y-8 text-angel-muted leading-relaxed">
       <section class="bg-angel-card border border-angel-border rounded-2xl p-6">
@@ -32,6 +37,8 @@ const description = "짝사랑, 연애, 결혼, 이별, 재회 상황에서 엔�
         </div>
       </section>
 
+      <!-- 쿠팡 320×60 후보 자리 (켤지는 CoupangMidPlacer가 정한다) -->
+      <CoupangBanner variant="mid" candidate />
       <section class="bg-angel-card border border-angel-border rounded-2xl p-6">
         <h2 class="text-xl font-bold text-angel-text mb-3">💑 연애 중일 때의 엔젤넘버</h2>
         <p class="mb-4">현재 연애 중이라면 이 숫자들의 메시지에 주목하세요:</p>
@@ -51,6 +58,8 @@ const description = "짝사랑, 연애, 결혼, 이별, 재회 상황에서 엔�
         </div>
       </section>
 
+      <!-- 쿠팡 320×60 후보 자리 (켤지는 CoupangMidPlacer가 정한다) -->
+      <CoupangBanner variant="mid" candidate />
       <section class="bg-angel-card border border-angel-border rounded-2xl p-6">
         <h2 class="text-xl font-bold text-angel-text mb-3">💔 이별과 재회의 엔젤넘버</h2>
         <p class="mb-4">이별을 겪고 있거나 재회를 바라는 분들이 주목할 숫자:</p>
@@ -70,6 +79,8 @@ const description = "짝사랑, 연애, 결혼, 이별, 재회 상황에서 엔�
         </div>
       </section>
 
+      <!-- 쿠팡 320×60 후보 자리 (켤지는 CoupangMidPlacer가 정한다) -->
+      <CoupangBanner variant="mid" candidate />
       <section class="bg-angel-card border border-angel-border rounded-2xl p-6">
         <h2 class="text-xl font-bold text-angel-text mb-3">🔮 쌍둥이 불꽃(Twin Flame)과 엔젤넘버</h2>
         <p class="mb-3">쌍둥이 불꽃은 하나의 영혼이 둘로 나뉜 존재라는 개념이에요. 다음 엔젤넘버는 쌍둥이 불꽃과의 연결을 암시한다고 해석돼요:</p>
@@ -82,6 +93,8 @@ const description = "짝사랑, 연애, 결혼, 이별, 재회 상황에서 엔�
         <p>여기 담긴 해석은 전부 수비학이라는 오래된 전통을 바탕으로 한 것이지, 과학적으로 검증된 사실은 아니에요. 좋아하는 사람을 자꾸 떠올리는 시기에 유독 같은 숫자가 눈에 밟히는 건 심리학적으로도 설명 가능한 현상(빈도착각)이에요 — 이미 마음이 그 사람과 그 숫자 쪽으로 기울어 있어서 더 잘 보이는 것뿐일 수도 있어요. 그래도 숫자를 계기로 지금 이 관계에서 내가 뭘 느끼고 있는지 한 번 더 들여다보는 건 여전히 의미 있는 일이에요.</p>
       </section>
 
+      <!-- 쿠팡 320×60 후보 자리 (켤지는 CoupangMidPlacer가 정한다) -->
+      <CoupangBanner variant="mid" candidate />
       <section class="bg-angel-card border border-angel-border rounded-2xl p-6">
         <h2 class="text-xl font-bold text-angel-text mb-3">🔎 사랑 관련 엔젤넘버 더 찾아보기</h2>
         <SearchBar />
@@ -93,10 +106,12 @@ const description = "짝사랑, 연애, 결혼, 이별, 재회 상황에서 엔�
 
     <!-- 쿠팡 파트너스 배너: 본문 끝, 이전·다음 글 링크 전 -->
     <CoupangBanner class="mt-10" />
+    <CoupangMidPlacer />
 
     <div class="mt-10 flex justify-between items-center text-sm">
       <a href="/guide/how-to-find-angel-number" class="text-angel-primary hover:text-angel-accent transition-colors">← 엔젤넘버 찾는 법</a>
       <a href="/guide" class="text-angel-primary hover:text-angel-accent transition-colors">가이드 목록 →</a>
     </div>
   </article>
+  <CoupangAnchor />
 </Layout>

@@ -1,0 +1,106 @@
+---
+// 쿠팡 파트너스 하단 앵커 배너 (320×60) — 모바일(767px 이하)에서만, 화면 아래에 고정.
+//
+// - × 버튼으로 닫으면 그 방문(탭 세션, sessionStorage) 동안 다시 띄우지 않는다.
+// - 떠 있는 동안 body 아래에 배너 높이만큼 여백을 줘서 페이지 맨 아래 내용이 가리지 않는다.
+// - g.js는 페이지 load 이후 한가할 때 불러온다 (본문 로딩과 경쟁하지 않게).
+// - 고지 문구는 붙이지 않는다. 이 배너를 쓰는 페이지에는 CoupangNotice가 따로 있어야 한다.
+// - 배너 id는 본문 중간 320×60(mid)과 같다.
+const cfg = { id: 1052756, trackingCode: "AF9474229", template: "carousel", width: "320", height: "60", tsource: "" };
+---
+<div id="cp-anchor" class="cp-anchor" role="complementary" aria-label="쿠팡 파트너스 광고" hidden>
+  <button type="button" class="cp-anchor-close" aria-label="광고 닫기">×</button>
+  <div class="cp-anchor-slot" style="width:320px;height:60px" data-coupang={JSON.stringify(cfg)}></div>
+</div>
+
+<!-- 첫 화면이 그려지기 전에 여백부터 잡는다 (닫은 적이 있으면 아예 안 띄운다) -->
+<script is:inline>
+  (function () {
+    var closed = false;
+    try {
+      closed = sessionStorage.getItem("angel-cp-anchor-closed") === "1";
+    } catch (e) {}
+    if (!closed && window.matchMedia("(max-width: 767px)").matches) {
+      document.documentElement.classList.add("cp-anchor-on");
+    }
+  })();
+</script>
+
+<style is:global>
+  .cp-anchor {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    display: flex;
+    justify-content: center;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--color-angel-card);
+    border-top: 1px solid var(--color-angel-border);
+  }
+  .cp-anchor[hidden],
+  html:not(.cp-anchor-on) .cp-anchor {
+    display: none;
+  }
+  .cp-anchor-slot {
+    max-width: 100%;
+    overflow: hidden;
+  }
+  /* 닫기 버튼은 배너를 가리지 않게 막대 위쪽 오른편에 탭처럼 붙인다 */
+  .cp-anchor-close {
+    position: absolute;
+    right: 8px;
+    bottom: 100%;
+    width: 32px;
+    height: 24px;
+    font-size: 18px;
+    line-height: 22px;
+    color: var(--color-angel-text);
+    background: var(--color-angel-card);
+    border: 1px solid var(--color-angel-border);
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+  }
+  @media (max-width: 767px) {
+    /* 배너 60px + 윗테두리 1px + 닫기 탭 24px */
+    html.cp-anchor-on body {
+      padding-bottom: calc(85px + env(safe-area-inset-bottom));
+    }
+  }
+  @media (min-width: 768px) {
+    .cp-anchor {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { renderCoupang } from "../lib/coupang";
+
+  const KEY = "angel-cp-anchor-closed";
+  const bar = document.getElementById("cp-anchor");
+  const html = document.documentElement;
+
+  if (bar && html.classList.contains("cp-anchor-on")) {
+    const slot = bar.querySelector<HTMLElement>(".cp-anchor-slot")!;
+    bar.querySelector(".cp-anchor-close")!.addEventListener("click", () => {
+      try {
+        sessionStorage.setItem(KEY, "1");
+      } catch {}
+      html.classList.remove("cp-anchor-on");
+      bar.remove();
+    });
+
+    const start = () => {
+      // 데스크톱 폭으로 바뀌었으면 불러오지 않는다
+      if (!window.matchMedia("(max-width: 767px)").matches || !bar.isConnected) return;
+      bar.hidden = false;
+      renderCoupang(slot);
+    };
+    const idle = () => ("requestIdleCallback" in window ? requestIdleCallback(start, { timeout: 2000 }) : setTimeout(start, 500));
+    if (document.readyState === "complete") idle();
+    else window.addEventListener("load", idle, { once: true });
+  }
+</script>

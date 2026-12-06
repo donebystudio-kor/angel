@@ -1,5 +1,8 @@
 ---
 import CoupangBanner from "../../components/CoupangBanner.astro";
+import CoupangNotice from "../../components/CoupangNotice.astro";
+import CoupangMidPlacer from "../../components/CoupangMidPlacer.astro";
+import CoupangAnchor from "../../components/CoupangAnchor.astro";
 import Layout from "../../layouts/Layout.astro";
 import SearchBar from "../../components/SearchBar.astro";
 
@@ -10,7 +13,9 @@ const description = "엔젤넘버의 기원과 수비학적 배경, 천사들이
 <Layout title={title} description={description}>
   <article class="max-w-3xl mx-auto px-4 py-12">
     <h1 class="text-3xl font-bold text-angel-text mb-4 text-center">👼 엔젤넘버란 무엇인가?</h1>
-    <p class="text-angel-muted text-center mb-10">천사가 보내는 숫자 메시지의 모든 것</p>
+    <p class="text-angel-muted text-center mb-3">천사가 보내는 숫자 메시지의 모든 것</p>
+    <!-- 쿠팡 파트너스 고지: 이 페이지의 모든 쿠팡 배너(본문 중간·끝·하단 앵커)를 대신해 한 번만 -->
+    <CoupangNotice class="mb-10" />
 
     <div class="space-y-8 text-angel-muted leading-relaxed">
       <section class="bg-angel-card border border-angel-border rounded-2xl p-6">
@@ -20,6 +25,8 @@ const description = "엔젤넘버의 기원과 수비학적 배경, 천사들이
         <p>영국의 영적 작가 도린 버추(Doreen Virtue)는 2000년대 초반 '엔젤넘버'라는 개념을 대중화했으며, 이후 전 세계적으로 많은 사람들이 일상 속 반복되는 숫자에 관심을 갖게 되었습니다.</p>
       </section>
 
+      <!-- 쿠팡 320×60 후보 자리 (켤지는 CoupangMidPlacer가 정한다) -->
+      <CoupangBanner variant="mid" candidate />
       <section class="bg-angel-card border border-angel-border rounded-2xl p-6">
         <h2 class="text-xl font-bold text-angel-text mb-3">🔢 각 숫자의 기본 에너지</h2>
         <p class="mb-4">수비학적 해석에서는 0부터 9까지의 숫자가 각각 다른 에너지와 의미를 지닌다고 봐요:</p>
@@ -37,6 +44,8 @@ const description = "엔젤넘버의 기원과 수비학적 배경, 천사들이
         </div>
       </section>
 
+      <!-- 쿠팡 320×60 후보 자리 (켤지는 CoupangMidPlacer가 정한다) -->
+      <CoupangBanner variant="mid" candidate />
       <section class="bg-angel-card border border-angel-border rounded-2xl p-6">
         <h2 class="text-xl font-bold text-angel-text mb-3">📡 숫자가 반복되면 왜 더 강력할까?</h2>
         <p class="mb-3">수비학적 해석에서는 같은 숫자가 반복될수록 그 의미가 더 강하게 읽힌다고 봐요. 예를 들어 <a href="/number/1" class="text-angel-primary hover:text-angel-accent">1</a>은 새로운 시작을 뜻하지만, <a href="/number/111" class="text-angel-primary hover:text-angel-accent">111</a>은 생각이 빠르게 현실화되고 있다는 더 강한 신호로 해석돼요. <a href="/number/1111" class="text-angel-primary hover:text-angel-accent">1111</a>은 그 흐름이 최고조에 달한 상태로 읽히곤 해요.</p>
@@ -44,11 +53,15 @@ const description = "엔젤넘버의 기원과 수비학적 배경, 천사들이
         <p>이 때문에 <a href="/number/111" class="text-angel-primary hover:text-angel-accent">111</a>, <a href="/number/222" class="text-angel-primary hover:text-angel-accent">222</a>, <a href="/number/333" class="text-angel-primary hover:text-angel-accent">333</a> 같은 3자리 반복 숫자가 가장 대표적인 엔젤넘버로 꼽히고, <a href="/number/1111" class="text-angel-primary hover:text-angel-accent">1111</a>이나 <a href="/number/7777" class="text-angel-primary hover:text-angel-accent">7777</a> 같은 4자리 이상은 더 특별한 의미를 담고 있다고 봐요.</p>
       </section>
 
+      <!-- 쿠팡 320×60 후보 자리 (켤지는 CoupangMidPlacer가 정한다) -->
+      <CoupangBanner variant="mid" candidate />
       <section class="bg-angel-card border border-angel-border rounded-2xl p-6">
         <h2 class="text-xl font-bold text-angel-text mb-3">🧠 심리학은 조금 다르게 설명해요</h2>
         <p>숫자가 자꾸 눈에 띄는 데는 심리학적으로도 설명이 있어요. 한 번 특정 숫자를 의미 있게 받아들이고 나면, 뇌가 그 숫자를 더 잘 포착하게 되는 '빈도착각(frequency illusion)'이라는 현상 때문에 실제로 더 자주 나타나는 것처럼 느껴질 수 있어요. 이건 과학적으로 증명된 영적 메시지는 아니지만, 그렇다고 그 순간 느낀 감정이나 떠오른 생각까지 의미 없다는 뜻은 아니에요. 숫자를 계기로 자신을 한 번 더 들여다보는 것 자체가 이미 쓸모 있는 일이에요.</p>
       </section>
 
+      <!-- 쿠팡 320×60 후보 자리 (켤지는 CoupangMidPlacer가 정한다) -->
+      <CoupangBanner variant="mid" candidate />
       <section class="bg-angel-card border border-angel-border rounded-2xl p-6">
         <h2 class="text-xl font-bold text-angel-text mb-3">🧭 엔젤넘버를 일상에서 활용하는 법</h2>
         <ol class="list-decimal pl-5 space-y-3">
@@ -60,6 +73,8 @@ const description = "엔젤넘버의 기원과 수비학적 배경, 천사들이
         </ol>
       </section>
 
+      <!-- 쿠팡 320×60 후보 자리 (켤지는 CoupangMidPlacer가 정한다) -->
+      <CoupangBanner variant="mid" candidate />
       <section class="bg-angel-card border border-angel-border rounded-2xl p-6">
         <h2 class="text-xl font-bold text-angel-text mb-3">✨ 가장 많이 검색되는 엔젤넘버</h2>
         <div class="flex flex-wrap gap-2 mt-3">
@@ -72,10 +87,12 @@ const description = "엔젤넘버의 기원과 수비학적 배경, 천사들이
 
     <!-- 쿠팡 파트너스 배너: 본문 끝, 이전·다음 글 링크 전 -->
     <CoupangBanner class="mt-10" />
+    <CoupangMidPlacer />
 
     <div class="mt-10 flex justify-between items-center text-sm">
       <a href="/guide" class="text-angel-primary hover:text-angel-accent transition-colors">← 가이드 목록</a>
       <a href="/guide/how-to-find-angel-number" class="text-angel-primary hover:text-angel-accent transition-colors">나만의 엔젤넘버 찾기 →</a>
     </div>
   </article>
+  <CoupangAnchor />
 </Layout>

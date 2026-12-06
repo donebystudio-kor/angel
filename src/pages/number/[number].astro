@@ -1,5 +1,8 @@
 ---
 import CoupangBanner from "../../components/CoupangBanner.astro";
+import CoupangNotice from "../../components/CoupangNotice.astro";
+import CoupangMidPlacer from "../../components/CoupangMidPlacer.astro";
+import CoupangAnchor from "../../components/CoupangAnchor.astro";
 import Layout from "../../layouts/Layout.astro";
 import SearchBar from "../../components/SearchBar.astro";
 import ShareButtons from "../../components/ShareButtons.astro";
@@ -151,26 +154,33 @@ const faqJsonLd = angel.faq && angel.faq.length > 0 ? {
       <p class="text-lg text-angel-accent font-medium">{angel.summary}</p>
     </div>
 
-    <!-- 쿠팡 파트너스 배너: 제목 아래. PC는 680×140, 모바일은 320×100 (둘 중 하나만 보인다) -->
-    <CoupangBanner variant="top" class="-mt-4 mb-10" />
-    <CoupangBanner variant="topMobile" class="-mt-4 mb-10" />
+    <!-- 쿠팡 파트너스 배너: 제목 아래. PC는 680×140, 모바일은 320×100 (둘 중 하나만 보인다).
+         고지 문구는 이 페이지의 모든 쿠팡 배너(본문 중간·끝·하단 앵커)를 대신해 여기 한 번만 둔다. -->
+    <CoupangBanner variant="top" class="-mt-4" />
+    <CoupangBanner variant="topMobile" class="-mt-4" />
+    <CoupangNotice class="mt-1.5 mb-10" />
 
     <!-- 핵심 의미 섹션들 -->
     <div class="space-y-6">
-      {sections.map((s) => (
-        <section class="bg-angel-card border border-angel-border rounded-2xl p-6">
-          <h2 id={s.id} class="text-lg font-bold text-angel-text mb-3">
-            {s.icon} {s.title}
-          </h2>
-          {"linked" in s
-            ? <p class="text-angel-muted leading-relaxed" set:html={s.linked} />
-            : <p class="text-angel-muted leading-relaxed">{s.content}</p>
-          }
-        </section>
+      {sections.map((s, i) => (
+        <>
+          {/* 쿠팡 320×60 후보 자리: 두 번째 소제목부터 그 앞에. 켤지는 CoupangMidPlacer가 정한다 */}
+          {i > 0 && <CoupangBanner variant="mid" candidate />}
+          <section class="bg-angel-card border border-angel-border rounded-2xl p-6">
+            <h2 id={s.id} class="text-lg font-bold text-angel-text mb-3">
+              {s.icon} {s.title}
+            </h2>
+            {"linked" in s
+              ? <p class="text-angel-muted leading-relaxed" set:html={s.linked} />
+              : <p class="text-angel-muted leading-relaxed">{s.content}</p>
+            }
+          </section>
+        </>
       ))}
     </div>
 
-    <!-- 숫자별 고유 FAQ -->
+    <!-- 숫자별 고유 FAQ (앞에 쿠팡 320×60 후보 자리) -->
+    {linkedFaq && linkedFaq.length > 0 && <CoupangBanner variant="mid" candidate class="mt-8" />}
     {linkedFaq && linkedFaq.length > 0 && (
       <section class="mt-8">
         <h2 id="faq" class="text-xl font-bold text-angel-text mb-4">❓ 자주 묻는 질문</h2>
@@ -190,6 +200,7 @@ const faqJsonLd = angel.faq && angel.faq.length > 0 ? {
 
     <!-- 쿠팡 파트너스 배너: 본문(FAQ) 끝, 다음 링크 목록 전 -->
     <CoupangBanner class="mt-10" />
+    <CoupangMidPlacer />
 
     <!-- 구성 숫자 -->
     {composingNumbers.length > 0 && (
@@ -257,4 +268,5 @@ const faqJsonLd = angel.faq && angel.faq.length > 0 ? {
       <a href="/" class="text-angel-primary hover:text-angel-accent transition-colors text-sm">← 모든 엔젤넘버 보기</a>
     </div>
   </article>
+  <CoupangAnchor />
 </Layout>

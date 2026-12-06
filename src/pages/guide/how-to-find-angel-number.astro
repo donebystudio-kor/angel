@@ -1,5 +1,8 @@
 ---
 import CoupangBanner from "../../components/CoupangBanner.astro";
+import CoupangNotice from "../../components/CoupangNotice.astro";
+import CoupangMidPlacer from "../../components/CoupangMidPlacer.astro";
+import CoupangAnchor from "../../components/CoupangAnchor.astro";
 import Layout from "../../layouts/Layout.astro";
 import SearchBar from "../../components/SearchBar.astro";
 
@@ -10,7 +13,9 @@ const description = "생년월일 계산법, 이름 수비학, 일상 속 숫자
 <Layout title={title} description={description}>
   <article class="max-w-3xl mx-auto px-4 py-12">
     <h1 class="text-3xl font-bold text-angel-text mb-4 text-center">🔍 나만의 엔젤넘버 찾는 법</h1>
-    <p class="text-angel-muted text-center mb-10">당신에게 특별한 의미가 있는 숫자를 발견하세요</p>
+    <p class="text-angel-muted text-center mb-3">당신에게 특별한 의미가 있는 숫자를 발견하세요</p>
+    <!-- 쿠팡 파트너스 고지: 이 페이지의 모든 쿠팡 배너(본문 중간·끝·하단 앵커)를 대신해 한 번만 -->
+    <CoupangNotice class="mb-10" />
 
     <div class="space-y-8 text-angel-muted leading-relaxed">
       <section class="bg-angel-card border border-angel-border rounded-2xl p-6">
@@ -30,6 +35,8 @@ const description = "생년월일 계산법, 이름 수비학, 일상 속 숫자
         </div>
       </section>
 
+      <!-- 쿠팡 320×60 후보 자리 (켤지는 CoupangMidPlacer가 정한다) -->
+      <CoupangBanner variant="mid" candidate />
       <section class="bg-angel-card border border-angel-border rounded-2xl p-6">
         <h2 class="text-xl font-bold text-angel-text mb-3">👁️ 방법 2: 일상 속 반복 패턴 관찰</h2>
         <p class="mb-3">가장 자연스럽고 직관적인 방법이에요. 이 해석에서는 천사가 자주 접하는 곳에 숫자를 남긴다고 봐요:</p>
@@ -44,6 +51,8 @@ const description = "생년월일 계산법, 이름 수비학, 일상 속 숫자
         <p>미리 밝혀두면, 같은 숫자가 반복해서 보이는 이유를 심리학에서는 조금 다르게 설명해요. 한 번 어떤 숫자를 의미 있다고 여기고 나면, 그 뒤로는 그 숫자가 유독 눈에 밟히기 마련이거든요 — '빈도착각'이라고 부르는 현상이에요. 숫자 자체가 늘어난다기보다, 내 눈에 걸리는 빈도가 달라지는 쪽에 가깝다는 거죠. 다만 이 설명이 맞다고 해서 숫자 일기 쓰기나 패턴 관찰이 무의미해지는 건 아니에요 — 어떤 이유로든 내 생각과 감정을 기록하고 돌아보는 습관 자체가 도움이 되거든요.</p>
       </section>
 
+      <!-- 쿠팡 320×60 후보 자리 (켤지는 CoupangMidPlacer가 정한다) -->
+      <CoupangBanner variant="mid" candidate />
       <section class="bg-angel-card border border-angel-border rounded-2xl p-6">
         <h2 class="text-xl font-bold text-angel-text mb-3">📓 방법 3: 숫자 일기 쓰기</h2>
         <p class="mb-3">가장 효과적인 방법 중 하나는 '숫자 일기'를 쓰는 것입니다:</p>
@@ -61,6 +70,8 @@ const description = "생년월일 계산법, 이름 수비학, 일상 속 숫자
         </div>
       </section>
 
+      <!-- 쿠팡 320×60 후보 자리 (켤지는 CoupangMidPlacer가 정한다) -->
+      <CoupangBanner variant="mid" candidate />
       <section class="bg-angel-card border border-angel-border rounded-2xl p-6">
         <h2 class="text-xl font-bold text-angel-text mb-3">⚡ 지금 바로 확인해보세요</h2>
         <p class="mb-4">최근 반복적으로 본 숫자가 있다면, 아래에서 바로 검색해보세요:</p>
@@ -76,10 +87,12 @@ const description = "생년월일 계산법, 이름 수비학, 일상 속 숫자
 
     <!-- 쿠팡 파트너스 배너: 본문 끝, 이전·다음 글 링크 전 -->
     <CoupangBanner class="mt-10" />
+    <CoupangMidPlacer />
 
     <div class="mt-10 flex justify-between items-center text-sm">
       <a href="/guide/what-is-angel-number" class="text-angel-primary hover:text-angel-accent transition-colors">← 엔젤넘버란?</a>
       <a href="/guide/angel-number-and-love" class="text-angel-primary hover:text-angel-accent transition-colors">엔젤넘버와 사랑 →</a>
     </div>
   </article>
+  <CoupangAnchor />
 </Layout>

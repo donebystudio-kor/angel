@@ -1,0 +1,43 @@
+---
+// 본문 중간 320×60 배너(CoupangBanner variant="mid" candidate) 중 실제로 켤 자리를 고른다.
+//
+// ▶ 기준: 실제 화면에서 잰 픽셀 간격.
+//   후보는 소제목 앞에만 깐다 (문단이 끊기지 않는 자리). 위에서부터 차례로 보면서,
+//   바로 위 배너의 아래끝과 바로 아래 배너의 위끝이 모두 "한 화면 높이(innerHeight)" 이상
+//   떨어진 후보만 켠다. 그래서 한 화면에 본문 배너가 두 개 보이는 일이 없고(하단 앵커는 예외),
+//   본문이 길수록 켜지는 개수가 자동으로 늘어난다. 위에서부터 가능한 가장 이른 자리를 고르면
+//   넣을 수 있는 최대 개수가 나온다.
+//   2026-12 실측(360×740): 번호 페이지는 소제목이 모두 6개, 본문 385~951자라 어느 페이지나 1개.
+//   가이드 3편은 2~3개. PC는 화면이 높고 본문이 짧아 0개가 될 수 있다.
+//
+// 본문 맨 끝 배너(bottom) 뒤에 둔다. 이 위치에서 동기 실행되므로 첫 화면이 그려지기 전에
+// 자리가 정해지고, 켜지는 자리는 모두 첫 화면보다 아래라 읽던 자리가 밀리지 않는다.
+---
+<script is:inline>
+  (function () {
+    var mids = [].slice.call(document.querySelectorAll("[data-cp-mid]"));
+    if (!mids.length) return;
+    var gap = window.innerHeight;
+    function shown(el) {
+      return !el.hidden && el.offsetParent !== null;
+    }
+    function rect(el) {
+      var r = el.getBoundingClientRect();
+      return { top: r.top + window.scrollY, bottom: r.bottom + window.scrollY };
+    }
+    var all = [].slice.call(document.querySelectorAll(".coupang-banner"));
+    mids.forEach(function (m) {
+      m.hidden = false;
+      var me = rect(m);
+      var ok = true;
+      all.forEach(function (o) {
+        if (o === m || !shown(o)) return;
+        var r = rect(o);
+        if (r.bottom <= me.top) ok = ok && me.top - r.bottom >= gap;
+        else if (r.top >= me.bottom) ok = ok && r.top - me.bottom >= gap;
+        else ok = false;
+      });
+      if (!ok) m.hidden = true;
+    });
+  })();
+</script>
